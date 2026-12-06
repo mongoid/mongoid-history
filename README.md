@@ -533,6 +533,10 @@ track_history on: [:ip],
               unless: ->(obj) { obj.method_to_skip_history }
 ```
 
+### Obfuscating Sensitive History Values
+
+Use `track_history obfuscate: [:password_digest, 'profile.api_token']` to record that selected fields changed without keeping their values. Non-nil values in both `original` and `modified` are replaced with `[FILTERED]` before persistence on create, update, and destroy; ordinary fields and actor/action/version metadata remain available. Field aliases are supported, dotted paths address nested snapshots, and paths through arrays apply to every member. Configure the fields in `:on` as usual: `:obfuscate` does not enable tracking of excluded fields. This does not encrypt values, sanitize other collections, or remove secrets from old history; passwords should never be stored in plaintext. It does not alter the document itself. A tracker that contains obfuscated values records `obfuscated_fields` and rejects undo/redo with `ArgumentError`, including after configuration changes, because the lost values cannot be restored safely. Unaffected tracks retain normal undo/redo behavior.
+
 ### Using an Alternate Changes Method
 
 Sometimes you may wish to provide an alternate method for determining which changes should be tracked.  For example, if you are using embedded documents and nested attributes, you may wish to write your own changes method that includes changes from the embedded documents.

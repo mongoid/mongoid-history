@@ -15,6 +15,7 @@ bensymonds
 bowser
 BrianLMatthews
 BrunoChauvet
+BSON
 BUGBUG
 Bundler
 camelcased
@@ -109,11 +110,13 @@ namespacing
 natively
 NestedChild
 nglt
+nils
 nitpicky
 nl
 nofxx
 ojbucao
 param
+plaintext
 pluggable
 proc
 Qian
@@ -135,6 +138,7 @@ RuboCop
 RubyGems
 rubygems
 sarcilav
+SensitiveProfile
 SingletonMethods
 sivagollapalli
 SpecialArticle

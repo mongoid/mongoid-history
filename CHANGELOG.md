@@ -1,5 +1,6 @@
-### 0.10.1 (Next)
+### 0.11.0 (Next)
 
+* [#273](https://github.com/mongoid/mongoid-history/pull/273): Add opt-in `:obfuscate` history fields, filtering both sides of create/update/destroy snapshots and rejecting unsafe undo/redo, addressing [#164](https://github.com/mongoid/mongoid-history/issues/164) - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 0.10.0 (2026/11/24)
