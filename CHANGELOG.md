@@ -1,5 +1,6 @@
-### 0.10.1 (Next)
+### 0.11.0 (Next)
 
+* [#275](https://github.com/mongoid/mongoid-history/pull/275): Add stable `track_history as:` model identities with alias-aware history resolution, scopes, and replay, addressing [#86](https://github.com/mongoid/mongoid-history/issues/86) - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 0.10.0 (2026/11/24)

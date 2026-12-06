@@ -4,6 +4,8 @@ activesupport
 adbeelitamar
 ajsharp
 alexkravets
+AliasedChild
+AliasedSubclass
 APIs
 Appel
 AuthoredTracker
@@ -75,6 +77,7 @@ JRuby
 jruby
 kayakyakr
 linter
+lookups
 Lorem
 luigi
 MailSubject
@@ -113,6 +116,7 @@ nitpicky
 nl
 nofxx
 ojbucao
+OriginalAliasedDocument
 param
 pluggable
 proc
