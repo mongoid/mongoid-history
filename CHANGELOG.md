@@ -1,5 +1,6 @@
-### 0.10.1 (Next)
+### 0.11.0 (Next)
 
+* [#270](https://github.com/mongoid/mongoid-history/pull/270): Add scoped modifier assignment and opt-in controller hooks, restoring context after errors; document custom modifier names and string snapshots - [@dblock](https://github.com/dblock), building on [#149](https://github.com/mongoid/mongoid-history/pull/149) by [@melnikaite](https://github.com/melnikaite).
 * Your contribution here.
 
 ### 0.10.0 (2026/11/24)
