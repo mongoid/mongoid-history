@@ -2,6 +2,7 @@ module Mongoid
   module History
     module Tracker
       extend ActiveSupport::Concern
+      include Values
 
       included do
         include Mongoid::Document
@@ -11,6 +12,8 @@ module Mongoid
         field :association_chain,       type: Array, default: []
         field :modified,                type: Hash, default: {}
         field :original,                type: Hash, default: {}
+        define_method(:original) { typed_history_values(database_original) }
+        define_method(:modified) { typed_history_values(database_modified) }
         field :version,                 type: Integer
         field :action,                  type: String
         field :scope,                   type: String
@@ -52,19 +55,19 @@ module Mongoid
       end
 
       def undo_attr(modifier)
-        undo_hash = affected.easy_unmerge(modified)
-        undo_hash.easy_merge!(original)
+        undo_hash = database_affected.easy_unmerge(database_modified)
+        undo_hash.easy_merge!(database_original)
         modifier_field = trackable.history_trackable_options[:modifier_field]
         undo_hash[modifier_field] = modifier if modifier_field
-        (modified.keys - undo_hash.keys).each do |k|
+        (database_modified.keys - undo_hash.keys).each do |k|
           undo_hash[k] = nil
         end
         localize_keys(undo_hash)
       end
 
       def redo_attr(modifier)
-        redo_hash = affected.easy_unmerge(original)
-        redo_hash.easy_merge!(modified)
+        redo_hash = database_affected.easy_unmerge(database_original)
+        redo_hash.easy_merge!(database_modified)
         modifier_field = trackable.history_trackable_options[:modifier_field]
         redo_hash[modifier_field] = modifier if modifier_field
         localize_keys(redo_hash)
@@ -169,8 +172,18 @@ module Mongoid
 
       private
 
+      def database_affected
+        target = action.to_sym == :destroy ? database_original : database_modified
+        (database_modified.keys | database_original.keys).each_with_object(HashWithIndifferentAccess.new) do |key, result|
+          next unless trackable_class.tracked?(key)
+          next if database_original[key].nil? && database_modified[key].nil?
+
+          result[key] = copy_history_value(target[key])
+        end
+      end
+
       def re_create(modifier)
-        values = localize_keys(action.to_sym == :create ? modified.dup : original.dup)
+        values = localize_keys(action.to_sym == :create ? database_modified.dup : database_original.dup)
         values['_id'] = association_chain.last['id']
         latest = self.class.where(scope: scope, association_chain: association_chain).desc(:version).first
         values[trackable_class.history_trackable_options[:version_field]] = latest.version if latest

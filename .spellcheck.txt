@@ -15,6 +15,7 @@ bensymonds
 bowser
 BrianLMatthews
 BrunoChauvet
+BSON
 BUGBUG
 Bundler
 camelcased
@@ -76,8 +77,10 @@ jruby
 kayakyakr
 linter
 Lorem
+lossy
 luigi
 MailSubject
+marcocanderle
 mario
 matekb
 mateuspontes
@@ -109,12 +112,15 @@ namespacing
 natively
 NestedChild
 nglt
+nils
 nitpicky
 nl
 nofxx
 ojbucao
 param
 pluggable
+PricedDocument
+PricedLine
 proc
 Qian
 Rakefile
@@ -135,6 +141,7 @@ RuboCop
 RubyGems
 rubygems
 sarcilav
+serializers
 SingletonMethods
 sivagollapalli
 SpecialArticle
@@ -154,6 +161,7 @@ Undefine
 undos
 unscoped
 untracked
+USD
 Userstamp
 userstamp
 vanboom

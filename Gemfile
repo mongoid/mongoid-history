@@ -62,6 +62,7 @@ group :test do
   end
   gem 'gem-release'
   gem 'logger'
+  gem 'money-rails', '~> 1.15.0', require: false
   gem 'mutex_m'
   gem 'racc'
   gem 'request_store'

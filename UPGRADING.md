@@ -1,5 +1,17 @@
 # Upgrading Mongoid History
 
+## 1.0.0
+
+### Tracker Snapshots Now Return Typed Values
+
+In 1.0, `tracker.original` and `tracker.modified` return copies of the recorded values converted through the tracked model's current Mongoid field definitions. Custom types such as Money and Date therefore return application-level values instead of their serialized database representations. `tracked_changes`, `tracked_edits`, and `affected` also return typed values.
+
+Use `tracker.database_original` and `tracker.database_modified` when you need the serialized snapshots previously returned by `original` and `modified`, such as when inspecting the stored history representation. `tracker.attributes`, bracket access, persisted fields, and database queries remain unchanged. Undo, redo, and restoration continue to use the serialized snapshots internally; reading typed values does not modify stored history.
+
+Typed readers require the tracked model class and its current field definitions to remain available. If a model is removed, a field type changes, or a `:format` transformation loses information, Mongoid History cannot reconstruct the original application value. The explicit `database_*` readers remain available for raw inspection.
+
+See [#265](https://github.com/mongoid/mongoid-history/pull/265) for more information.
+
 ## 0.8.0
 
 ### History Is Now Tracked on Create and Destroy by Default

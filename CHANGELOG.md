@@ -1,5 +1,6 @@
-### 0.10.1 (Next)
+### 1.0.0 (Next)
 
+* [#265](https://github.com/mongoid/mongoid-history/pull/265): Breaking change: return application-level Mongoid values from tracker `original` and `modified`, and add `database_original` and `database_modified` for serialized snapshots; keep BSON storage and undo/redo serialized, bump to 1.0.0, and document migration, with real Money Rails regression coverage based on [#122](https://github.com/mongoid/mongoid-history/pull/122) by [@marcocanderle](https://github.com/marcocanderle) - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 0.10.0 (2026/11/24)
