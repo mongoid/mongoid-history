@@ -28,6 +28,7 @@ config
 constantized
 CTO
 dblock
+Dependabot
 Doubrovkine
 edejong
 EmailSubject
@@ -135,6 +136,7 @@ RuboCop
 RubyGems
 rubygems
 sarcilav
+SHAs
 SingletonMethods
 sivagollapalli
 SpecialArticle
